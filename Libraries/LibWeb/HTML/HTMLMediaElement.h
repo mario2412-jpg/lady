@@ -48,6 +48,10 @@ public:
     void set_decoder_error(String error_message);
 
     String const& current_src() const { return m_current_src; }
+
+    GC::Ptr<MediaSourceExtensions::MediaSource> src_object() const { return m_media_source; }
+    void set_src_object(GC::Ptr<MediaSourceExtensions::MediaSource>);
+
     WebIDL::ExceptionOr<void> select_resource();
 
     enum class NetworkState : u16 {
@@ -133,6 +137,9 @@ public:
     void set_audio_track_enabled(Badge<AudioTrack>, GC::Ptr<HTML::AudioTrack> audio_track, bool);
 
     void set_selected_video_track(Badge<VideoTrack>, GC::Ptr<HTML::VideoTrack> video_track);
+
+    void set_duration_from_media_source(Badge<MediaSourceExtensions::MediaSource>, double duration);
+    void update_ready_state_from_media_source(Badge<MediaSourceExtensions::MediaSource>);
 
     void update_video_frame_and_timeline();
 
@@ -334,6 +341,9 @@ private:
     GC::Ptr<SourceElementSelector> m_source_element_selector;
 
     GC::Ptr<Fetch::Infrastructure::FetchController> m_fetch_controller;
+
+    //  https://html.spec.whatwg.org/multipage/media.html#assigned-media-provider-object
+    GC::Ptr<MediaSourceExtensions::MediaSource> m_media_source;
 
     RefPtr<Media::PlaybackManager> m_playback_manager;
     GC::Ptr<VideoTrack> m_selected_video_track;
